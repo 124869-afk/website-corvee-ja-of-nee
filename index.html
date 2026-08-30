@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+<title>Corvee Commissie — Officieel Beslissysteem</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Achtergrond decor: lichte "papier" textuur strepen -->
+  <div class="paper-texture" aria-hidden="true"></div>
+
+  <main class="sheet" id="sheet">
+
+    <!-- ===================== STARTSCHERM ===================== -->
+    <section class="screen screen--start is-active" id="screen-start" data-screen>
+      <div class="letterhead">
+        <span class="letterhead__stempel">DOSSIER Nr. 000-CORVEE</span>
+        <span class="letterhead__stempel">STRIKT VERTROUWELIJK</span>
+      </div>
+
+      <h1 class="title">
+        Wie gaat er<br><span class="title__accent">corvee</span> doen?
+      </h1>
+
+      <p class="subtitle">
+        Officieel beslisprotocol van de <strong>Corvee Commissie</strong>.
+        Beantwoord onderstaande vragen naar waarheid. Uw lot wordt
+        automatisch en onherroepelijk bepaald door dit systeem.
+      </p>
+
+      <button class="btn btn--start" id="btn-start" type="button">
+        Start het verhoor
+      </button>
+
+      <p class="fineprint">
+        * Tegen de uitslag van dit systeem is geen beroep mogelijk.
+      </p>
+    </section>
+
+    <!-- ===================== VRAAGSCHERM ===================== -->
+    <section class="screen screen--question" id="screen-question" data-screen>
+
+      <div class="progress" id="progress-wrap">
+        <div class="progress__label" id="progress-label">Vraag 1 van 8</div>
+        <div class="progress__bar">
+          <div class="progress__fill" id="progress-fill"></div>
+        </div>
+      </div>
+
+      <div class="case-number" id="case-number">Zaaknummer: —</div>
+
+      <h2 class="question" id="question-text">…</h2>
+
+      <div class="answers">
+        <button class="btn btn--answer btn--yes" id="btn-yes" type="button">
+          <span class="btn__big">JA</span>
+        </button>
+        <button class="btn btn--answer btn--no" id="btn-no" type="button">
+          <span class="btn__big">NEE</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ===================== EINDSCHERM ===================== -->
+    <section class="screen screen--result" id="screen-result" data-screen>
+
+      <div class="stamp" id="stamp">
+        <span id="stamp-text">GOEDGEKEURD</span>
+      </div>
+
+      <h2 class="result-title" id="result-title">Uitslag</h2>
+      <p class="result-text" id="result-text">…</p>
+
+      <button class="btn btn--restart" id="btn-restart" type="button">
+        ↺ Opnieuw beginnen
+      </button>
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

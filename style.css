@@ -1,0 +1,367 @@
+/* =========================================================
+   CORVEE COMMISSIE — stijlblad
+   Thema: een "officieel" overheidsformulier dat bloedserieus
+   doet over iets onbenulligs (wie de afwas doet).
+   ========================================================= */
+
+:root {
+  /* --- Kleuren (pas hier de hele huisstijl aan) --- */
+  --kleur-papier:      #f2ede1;
+  --kleur-papier-dark: #e7dfcd;
+  --kleur-inkt:        #232323;
+  --kleur-inkt-zacht:  #4a4640;
+  --kleur-stempel-rood:#a3352b;
+  --kleur-stempel-groen:#3f6b4a;
+  --kleur-accent:      #b98a2c;
+  --kleur-lijn:        #c9bfa6;
+
+  /* --- Typografie --- */
+  --font-titel: 'Special Elite', 'Courier New', monospace;
+  --font-body:  'IBM Plex Mono', 'Courier New', monospace;
+
+  --sheet-max-width: 480px;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--kleur-papier-dark);
+  color: var(--kleur-inkt);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 20px 14px;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* Subtiele "papier" achtergrondstrepen */
+.paper-texture {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      rgba(0,0,0,0.015),
+      rgba(0,0,0,0.015) 1px,
+      transparent 1px,
+      transparent 3px
+    );
+  z-index: 0;
+}
+
+/* =========================================================
+   HET "FORMULIER" — het witte vel papier in het midden
+   ========================================================= */
+
+.sheet {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: var(--sheet-max-width);
+  background: var(--kleur-papier);
+  border: 1px solid var(--kleur-lijn);
+  box-shadow:
+    0 1px 0 rgba(255,255,255,0.6) inset,
+    0 18px 40px rgba(30, 25, 15, 0.25);
+  padding: 28px 22px 26px;
+  min-height: 520px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Kleine "geperforeerde rand" bovenaan, puur decoratief */
+.sheet::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 0;
+  right: 0;
+  height: 6px;
+  background-image: radial-gradient(circle, var(--kleur-papier-dark) 2.5px, transparent 2.5px);
+  background-size: 14px 6px;
+  background-repeat: repeat-x;
+  background-position: 6px 0;
+}
+
+/* =========================================================
+   SCHERMEN — start / vraag / resultaat
+   Er is er telkens maar 1 zichtbaar (via .is-active)
+   ========================================================= */
+
+.screen {
+  display: none;
+  flex-direction: column;
+  flex: 1;
+}
+
+.screen.is-active {
+  display: flex;
+}
+
+/* Animatie wanneer een scherm/vraag verschijnt */
+.screen.is-active,
+.question.is-animating,
+.answers.is-animating {
+  animation: fadeSlideIn 0.38s ease both;
+}
+
+@keyframes fadeSlideIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; }
+}
+
+/* =========================================================
+   STARTSCHERM
+   ========================================================= */
+
+.letterhead {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  color: var(--kleur-inkt-zacht);
+  border-bottom: 2px solid var(--kleur-inkt);
+  padding-bottom: 10px;
+  margin-bottom: 26px;
+  text-transform: uppercase;
+}
+
+.letterhead__stempel {
+  border: 1px solid var(--kleur-inkt-zacht);
+  padding: 3px 6px;
+}
+
+.title {
+  font-family: var(--font-titel);
+  font-size: clamp(30px, 8vw, 40px);
+  line-height: 1.15;
+  margin: 0 0 16px;
+  color: var(--kleur-inkt);
+}
+
+.title__accent {
+  color: var(--kleur-stempel-rood);
+}
+
+.subtitle {
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: var(--kleur-inkt-zacht);
+  margin: 0 0 30px;
+}
+
+.fineprint {
+  margin-top: auto;
+  padding-top: 18px;
+  font-size: 11px;
+  color: var(--kleur-inkt-zacht);
+  font-style: italic;
+  text-align: center;
+}
+
+/* =========================================================
+   KNOPPEN
+   ========================================================= */
+
+.btn {
+  font-family: var(--font-titel);
+  border: none;
+  cursor: pointer;
+  letter-spacing: 0.03em;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.12s ease;
+}
+
+.btn:active {
+  transform: translateY(2px);
+}
+
+.btn:focus-visible {
+  outline: 3px solid var(--kleur-accent);
+  outline-offset: 2px;
+}
+
+.btn--start {
+  background: var(--kleur-inkt);
+  color: var(--kleur-papier);
+  font-size: 18px;
+  padding: 16px 20px;
+  border-radius: 4px;
+  box-shadow: 0 4px 0 #000;
+}
+
+.btn--start:active {
+  box-shadow: 0 2px 0 #000;
+}
+
+.btn--restart {
+  margin-top: 22px;
+  background: transparent;
+  color: var(--kleur-inkt);
+  font-size: 14px;
+  padding: 12px 16px;
+  border: 2px solid var(--kleur-inkt);
+  border-radius: 4px;
+}
+
+.btn--restart:hover {
+  background: var(--kleur-inkt);
+  color: var(--kleur-papier);
+}
+
+/* =========================================================
+   VRAAGSCHERM
+   ========================================================= */
+
+.progress {
+  margin-bottom: 6px;
+}
+
+.progress__label {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--kleur-inkt-zacht);
+  margin-bottom: 6px;
+}
+
+.progress__bar {
+  height: 8px;
+  background: var(--kleur-papier-dark);
+  border: 1px solid var(--kleur-lijn);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.progress__fill {
+  height: 100%;
+  width: 0%;
+  background: var(--kleur-accent);
+  transition: width 0.35s ease;
+}
+
+.case-number {
+  font-size: 11px;
+  color: var(--kleur-inkt-zacht);
+  margin: 14px 0 22px;
+  border-bottom: 1px dashed var(--kleur-lijn);
+  padding-bottom: 14px;
+}
+
+.question {
+  font-family: var(--font-titel);
+  font-size: clamp(21px, 6vw, 26px);
+  line-height: 1.35;
+  margin: 0 0 32px;
+  flex: 1;
+}
+
+.answers {
+  display: flex;
+  gap: 12px;
+  margin-top: auto;
+}
+
+.btn--answer {
+  flex: 1;
+  border-radius: 6px;
+  padding: 22px 10px;
+  font-size: 20px;
+}
+
+.btn__big {
+  display: block;
+}
+
+.btn--yes {
+  background: var(--kleur-stempel-groen);
+  color: var(--kleur-papier);
+  box-shadow: 0 4px 0 #274a32;
+}
+.btn--yes:active { box-shadow: 0 2px 0 #274a32; }
+
+.btn--no {
+  background: var(--kleur-stempel-rood);
+  color: var(--kleur-papier);
+  box-shadow: 0 4px 0 #6e241d;
+}
+.btn--no:active { box-shadow: 0 2px 0 #6e241d; }
+
+/* =========================================================
+   EINDSCHERM
+   ========================================================= */
+
+.screen--result {
+  text-align: center;
+  align-items: center;
+  justify-content: center;
+}
+
+.stamp {
+  font-family: var(--font-titel);
+  display: inline-block;
+  border: 4px solid var(--kleur-stempel-rood);
+  color: var(--kleur-stempel-rood);
+  padding: 10px 18px;
+  font-size: clamp(18px, 6vw, 24px);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border-radius: 8px;
+  transform: rotate(-8deg) scale(0);
+  opacity: 0;
+}
+
+.stamp.is-stamping {
+  animation: stampDown 0.5s cubic-bezier(.36,1.6,.4,1) forwards;
+}
+
+.stamp.stamp--groen {
+  border-color: var(--kleur-stempel-groen);
+  color: var(--kleur-stempel-groen);
+}
+
+@keyframes stampDown {
+  0%   { transform: rotate(-8deg) scale(2.4); opacity: 0; }
+  60%  { transform: rotate(-8deg) scale(0.92); opacity: 1; }
+  80%  { transform: rotate(-8deg) scale(1.05); }
+  100% { transform: rotate(-8deg) scale(1); opacity: 1; }
+}
+
+.result-title {
+  font-family: var(--font-titel);
+  font-size: 22px;
+  margin: 22px 0 12px;
+}
+
+.result-text {
+  font-size: 15.5px;
+  line-height: 1.7;
+  color: var(--kleur-inkt-zacht);
+  margin: 0;
+}
+
+/* =========================================================
+   Iets groter scherm (tablet/desktop): houd het knus & smal,
+   dit is expres gemaakt als "mobiel-first" formulier
+   ========================================================= */
+@media (min-width: 520px) {
+  .sheet {
+    padding: 40px 40px 34px;
+    min-height: 560px;
+  }
+}
